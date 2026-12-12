@@ -6,6 +6,7 @@
 #include <lvgl.h>
 
 #include <string>
+#include <utility>
 
 #include "core/watch_core.h"
 #include "hal/hal.h"
@@ -24,6 +25,9 @@ class WatchUi {
   void update();
   void on_button(hal::ButtonEvent ev);
   void finish_boot() { boot_done_ = true; }
+  // The address shown on the device-info page (e.g. once DHCP assigns an IP).
+  // UI thread only.
+  void set_api_address(std::string a) { api_address_ = std::move(a); }
 
   Page page() const { return page_; }
   Screen screen() const { return home_.screen; }
