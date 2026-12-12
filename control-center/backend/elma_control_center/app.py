@@ -151,10 +151,11 @@ def create_app(db_path: Path, token: Optional[str], frontend_dist: Optional[Path
             return error(401, "UNAUTHORIZED", "Missing or invalid bearer token")
         try:
             payload = await json_body(request)
-            hb = DeviceHeartbeat.model_validate(payload)
         except ValueError:
             return error(400, "MALFORMED_JSON", "Body is not valid JSON")
-        except ValidationError as exc:
+        try:
+            hb = DeviceHeartbeat.model_validate(payload)
+        except ValidationError as exc:  # NB: subclass of ValueError, so handled separately
             first = exc.errors()[0]
             return error(422, "VALIDATION_FAILED", first["msg"], ".".join(str(p) for p in first["loc"]))
         request.state.device_id = hb.device_id
