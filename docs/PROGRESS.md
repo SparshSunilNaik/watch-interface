@@ -126,4 +126,12 @@ Latest full test run: see [TESTING.md](TESTING.md#latest-results).
 
 ## M10 — Optional demonstration video
 
-VIDEO_RESULT
+**Not produced.** The brief makes the video optional. The Brag skill it
+refers to was not installed in this environment, and producing the video
+would mean cloning and running third-party tooling
+(github.com/latent-spaces/brag) and recording the desktop; that was left for
+the developer to approve. All material for it exists: the running demo
+(`start-demo.ps1 -Scenario demo`), the live screenshots in
+`docs/screenshots/live/`, and the walkthrough in [DEMO.md](DEMO.md#4-a-five-minute-walkthrough).
+Any video must label the watch, camera and control center as simulated and
+must not suggest that the ESP32 hardware was tested.
