@@ -189,6 +189,9 @@ uint32_t SyncService::step() {
     if (sent > 0) {
       core_.set_hub_status(HubLink::Connected, "", 0);
       next_batch_ = now;  // drain the queue promptly
+      // Report the new queue state right away once everything is uploaded,
+      // so the control center does not show a stale "queued" count.
+      if (core_.snapshot().pending == 0) next_heartbeat_ = now;
     } else {
       next_batch_ = now + c.sync_interval_ms;
     }

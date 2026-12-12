@@ -220,3 +220,26 @@ TEST_CASE("sync: heartbeat describes the watch") {
   CHECK(doc["battery"]["simulated"] == true);
   CHECK(doc["session"]["active"] == true);
 }
+
+TEST_CASE("sync: a heartbeat follows promptly once the queue is drained") {
+  Rig r("sync-hb-drain");
+  FakeHttp http;
+  http.responder = good_hub();
+  SyncService sync(*r.core, http, r.clock);
+  run(sync, r, 3);  // initial heartbeat; queue empty
+  pick(r, 2);
+  http.requests.clear();
+  run(sync, r, 10);  // 2 s: past the 1.5 s batch interval, well inside the 5 s heartbeat interval
+  REQUIRE(http.requests.size() >= 2);
+  CHECK(http.requests[0].url.find("/harvest/batches") != std::string::npos);
+  JsonDocument doc;
+  bool found = false;
+  for (auto& q : http.requests)
+    if (q.url.find("/devices/heartbeat") != std::string::npos) {
+      REQUIRE_FALSE(deserializeJson(doc, q.body));
+      CHECK(doc["sync"]["pending"].as<int>() == 0);
+      found = true;
+      break;
+    }
+  CHECK(found);
+}
