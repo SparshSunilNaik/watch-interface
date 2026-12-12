@@ -7,7 +7,7 @@ been done and what has not:
 |---|---|
 | Shared code runs in the Windows simulator, tested | done |
 | ESP32 adapters written against ESP-IDF/Arduino APIs | done |
-| `pio run` compile for ESP32-S3 | see `docs/PROGRESS.md` (M7) for the exact result |
+| `pio run` compile for ESP32-S3 | see `docs/PROGRESS.md` (M6) for the exact result |
 | Flashed and run on hardware | **not done** (no hardware available) |
 
 Follow these steps in order; each one isolates one risk.

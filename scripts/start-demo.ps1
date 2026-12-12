@@ -81,6 +81,7 @@ function Start-DemoProcess([string]$Name, [string]$Exe, [string[]]$Arguments, [s
   $proc = Start-Process -FilePath $env:ComSpec -ArgumentList '/d', '/s', '/c', ('"' + $cmdLine + '"') `
     -WorkingDirectory $Root -WindowStyle Hidden -PassThru
   Write-Host "    started $Name (pid $($proc.Id))"
+  $proc | Add-Member -NotePropertyName DemoName -NotePropertyValue $Name
   return $proc
 }
 
@@ -178,7 +179,7 @@ try {
 $record = [ordered]@{
   started_at = (Get-Date).ToUniversalTime().ToString('o')
   bind       = $Bind
-  processes  = @($procs | ForEach-Object { [ordered]@{ pid = $_.Id; name = $_.ProcessName; started = $_.StartTime.ToUniversalTime().ToString('o') } })
+  processes  = @($procs | ForEach-Object { [ordered]@{ pid = $_.Id; name = $_.DemoName; started = $_.StartTime.ToUniversalTime().ToString('o') } })
 }
 $record | ConvertTo-Json -Depth 4 | Set-Content -Path $PidFile -Encoding utf8
 
