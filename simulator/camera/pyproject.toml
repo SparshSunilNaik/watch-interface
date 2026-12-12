@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elma-camera-sim"
+version = "1.0.0"
+description = "Head-mounted camera simulator for the Elma harvesting watch (demonstration/integration only)"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.27", "fastapi>=0.110", "uvicorn>=0.29"]
+
+[project.scripts]
+elma-camera = "elma_camera_sim.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["elma_camera_sim*"]
+
+[tool.setuptools.package-data]
+elma_camera_sim = ["static/*"]

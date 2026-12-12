@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elma · Camera simulator</title>
+<style>
+  :root {
+    --bg: #0b0d0c; --panel: #131715; --panel2: #1a1f1c; --line: #26302b;
+    --text: #e8efe9; --muted: #8b9a91; --green: #3ddc84; --green-d: #1f7a4a;
+    --red: #ff5a52; --amber: #ffb020; --blue: #6fb6ff;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 14px/1.4 "Segoe UI", system-ui, sans-serif; }
+  header { display: flex; align-items: center; gap: 16px; padding: 12px 20px;
+           border-bottom: 1px solid var(--line); background: #0e1110; position: sticky; top: 0; z-index: 2; }
+  header h1 { font-size: 16px; margin: 0; letter-spacing: .04em; }
+  header h1 b { color: var(--green); }
+  .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; }
+  .pills { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+          background: var(--panel2); border: 1px solid var(--line); font-size: 12px; white-space: nowrap; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .ok .dot { background: var(--green); } .warn .dot { background: var(--amber); } .bad .dot { background: var(--red); }
+  main { display: grid; grid-template-columns: 380px 1fr; gap: 16px; padding: 16px 20px; }
+  @media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 16px; }
+  section h2 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  button { font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--line);
+           border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--green-d); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.primary { background: var(--green-d); border-color: var(--green); }
+  button.danger { border-color: #7a2a26; }
+  button.active { border-color: var(--amber); color: var(--amber); }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .row + .row { margin-top: 8px; }
+  label { color: var(--muted); font-size: 12px; }
+  input[type=number], input[type=text], select { background: #0e1110; color: var(--text); border: 1px solid var(--line);
+           border-radius: 6px; padding: 5px 8px; font: inherit; width: 90px; }
+  input[type=range] { flex: 1; accent-color: var(--green); }
+  .scenarios { display: grid; gap: 6px; }
+  .sc { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 6px 8px;
+        border: 1px solid var(--line); border-radius: 6px; background: #101412; }
+  .sc b { font-family: var(--mono); font-size: 12px; } .sc span { color: var(--muted); font-size: 12px; display: block; }
+  .field { display: grid; grid-template-columns: 110px 1fr 52px; gap: 8px; align-items: center; margin-bottom: 6px; }
+  .field output { font-family: var(--mono); text-align: right; }
+  .verdict { margin-top: 10px; padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: #101412; min-height: 52px; }
+  .verdict .big { font-size: 22px; font-weight: 700; }
+  .PICK { color: var(--green); } .SKIP { color: var(--red); }
+  .watch { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; }
+  .watch img { width: 220px; height: auto; display: block; border-radius: 24px; background: #000; }
+  .kv { display: grid; grid-template-columns: 150px 1fr; gap: 4px 12px; font-size: 13px; }
+  .kv dt { color: var(--muted); } .kv dd { margin: 0; font-family: var(--mono); overflow-wrap: anywhere; }
+  .totals { display: flex; gap: 12px; margin-bottom: 12px; }
+  .total { background: #101412; border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; min-width: 110px; }
+  .total .n { font-size: 28px; font-weight: 700; color: var(--green); font-variant-numeric: tabular-nums; }
+  .total .l { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .log { font-family: var(--mono); font-size: 12px; max-height: 520px; overflow: auto; border-top: 1px solid var(--line); }
+  .ev { border-bottom: 1px solid #1c2320; padding: 5px 4px; cursor: pointer; }
+  .ev .h { display: grid; grid-template-columns: 90px 44px 1fr 42px 64px; gap: 8px; }
+  .ev .m { color: var(--muted); } .ev .s2 { color: var(--green); } .ev .s4 { color: var(--amber); } .ev .s5, .ev .se { color: var(--red); }
+  .ev.logline { color: var(--blue); cursor: default; }
+  .ev pre { margin: 6px 0 2px; white-space: pre-wrap; color: #c6d2ca; background: #0e1110; padding: 6px; border-radius: 4px; }
+  .note { color: var(--muted); font-style: italic; }
+  .hint { color: var(--muted); font-size: 12px; margin-top: 6px; }
+  .err { color: var(--red); }
+</style>
+</head>
+<body>
+<header>
+  <h1><b>ELMA</b> · camera simulator</h1>
+  <span class="tag">SIMULATION — decisions come from the watch</span>
+  <div class="pills">
+    <span class="pill" id="p-watch"><i class="dot"></i><span>Watch …</span></span>
+    <span class="pill" id="p-cam"><i class="dot"></i><span>Camera link …</span></span>
+    <span class="pill" id="p-hub"><i class="dot"></i><span>Control center …</span></span>
+    <span class="pill" id="p-mode"><i class="dot"></i><span>Mode …</span></span>
+  </div>
+</header>
+<main>
+  <div>
+    <section>
+      <h2>Automatic mode</h2>
+      <div class="row">
+        <label for="auto-seed">Seed</label><input id="auto-seed" type="number" value="7" min="0">
+        <button class="primary" id="btn-auto">Start automatic</button>
+        <button class="danger" id="btn-stop">Stop</button>
+      </div>
+      <div class="hint">Random but reproducible apples (same seed → same sequence of attributes).</div>
+    </section>
+
+    <section>
+      <h2>Scenarios</h2>
+      <div class="row" style="margin-bottom:8px"><label for="sc-seed">Seed</label><input id="sc-seed" type="number" value="42" min="0"></div>
+      <div class="scenarios" id="scenarios"></div>
+    </section>
+
+    <section>
+      <h2>Manual observation</h2>
+      <div class="field"><label for="m-rip">Ripeness</label><input id="m-rip" type="range" min="0" max="1" step="0.01" value="0.92"><output id="o-rip">0.92</output></div>
+      <div class="field"><label for="m-conf">Detection conf.</label><input id="m-conf" type="range" min="0" max="1" step="0.01" value="0.96"><output id="o-conf">0.96</output></div>
+      <div class="row">
+        <label for="m-dmg">Damage</label>
+        <select id="m-dmg"><option value="false">none</option><option value="true">detected</option><option value="">not reported</option></select>
+        <label for="m-var">Variety</label>
+        <select id="m-var"><option>Gala</option><option>Fuji</option><option>Honeycrisp</option><option>Braeburn</option><option>unknown</option></select>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="m-omit-rip"> omit ripeness</label>
+        <label><input type="checkbox" id="m-omit-conf"> omit confidence</label>
+      </div>
+      <div class="row"><button class="primary" id="btn-observe">Observe apple</button></div>
+      <div class="verdict" id="verdict"><span class="note">The watch's decision appears here.</span></div>
+      <div class="row">
+        <button id="btn-pick" disabled>Confirm pick</button>
+        <button id="btn-resend" disabled>Re-send same confirmation</button>
+      </div>
+      <div class="hint">"Confirm pick" after a SKIP is allowed: the watch records it as a policy deviation.</div>
+    </section>
+
+    <section>
+      <h2>Environment</h2>
+      <div class="row">
+        <button id="btn-hb">Disconnect camera</button>
+        <button id="btn-outage">Start control-center outage</button>
+        <button id="btn-restart">Restart watch</button>
+      </div>
+      <div class="hint">Disconnect stops heartbeats. Outage makes the mock control center return 503. Restart re-launches the watch simulator process.</div>
+    </section>
+  </div>
+
+  <div>
+    <section>
+      <h2>Watch</h2>
+      <div class="watch">
+        <img id="screen" alt="Live watch display (simulator only)" src="">
+        <div>
+          <div class="totals">
+            <div class="total"><div class="n" id="t-today">–</div><div class="l">Today</div></div>
+            <div class="total"><div class="n" id="t-session">–</div><div class="l">Session</div></div>
+            <div class="total"><div class="n" id="t-pending">–</div><div class="l">Sync queue</div></div>
+          </div>
+          <dl class="kv" id="kv"></dl>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Network exchanges <span class="note" style="text-transform:none;letter-spacing:0">(heartbeats hidden; click a row for payloads)</span></h2>
+      <div class="log" id="log"></div>
+    </section>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let status = null, lastEvent = 0, lastDecision = null, lastApple = null;
+
+async function api(path, body) {
+  const opt = body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+  const r = await fetch(path, opt);
+  let data = null; try { data = await r.json(); } catch (e) {}
+  if (!r.ok) throw new Error((data && (data.detail || (data.error && data.error.message))) || ("HTTP " + r.status));
+  return data;
+}
+function pill(id, cls, text) { const p = $(id); p.className = "pill " + cls; p.lastElementChild.textContent = text; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function flash(msg) { const v = $("verdict"); v.innerHTML = '<span class="err">' + esc(msg) + "</span>"; }
+
+async function refresh() {
+  try { status = await api("/api/status"); } catch (e) { pill("p-watch", "bad", "Console offline"); return; }
+  const s = status, st = s.watch_state;
+  pill("p-watch", s.watch_reachable ? "ok" : "bad", s.watch_reachable ? "Watch online" : "Watch unreachable");
+  const cam = st ? st.camera.status : "unknown";
+  pill("p-cam", !s.heartbeats_enabled ? "bad" : cam === "connected" ? "ok" : "warn",
+       !s.heartbeats_enabled ? "Camera link stopped" : "Camera " + cam);
+  const hub = st ? st.control_center.status : "unknown";
+  pill("p-hub", s.hub_outage ? "bad" : hub === "connected" ? "ok" : "warn",
+       (s.hub_outage ? "Outage ON · " : "") + "Hub " + hub);
+  pill("p-mode", s.mode === "idle" ? "" : "warn", "Mode: " + s.mode + (s.mode_detail ? " (" + s.mode_detail + ")" : ""));
+  $("btn-hb").textContent = s.heartbeats_enabled ? "Disconnect camera" : "Reconnect camera";
+  $("btn-hb").classList.toggle("active", !s.heartbeats_enabled);
+  $("btn-outage").textContent = s.hub_outage ? "End control-center outage" : "Start control-center outage";
+  $("btn-outage").classList.toggle("active", !!s.hub_outage);
+  $("btn-outage").disabled = s.hub_outage === null;
+  const busy = s.mode !== "idle";
+  for (const b of document.querySelectorAll(".sc button, #btn-auto, #btn-observe, #btn-restart")) b.disabled = busy;
+  $("btn-pick").disabled = busy || !lastDecision; $("btn-resend").disabled = busy || !lastDecision;
+  if (st) {
+    $("t-today").textContent = st.totals.today; $("t-session").textContent = st.totals.session;
+    $("t-pending").textContent = st.sync.pending;
+    const d = st.current_decision, disp = st.display || {};
+    const rows = [
+      ["Device", st.device_id + " · " + st.firmware_version],
+      ["Screen", (disp.screen || "?") + (disp.detail ? " — " + disp.detail : "")],
+      ["Current decision", d ? d.decision + " · " + d.reason_code + " · " + d.apple_id : "none (" + st.last_decision_cleared + ")"],
+      ["Session", st.session.session_id ? st.session.session_id + (st.session.active ? " (active)" : " (ended)") : "none"],
+      ["Reporting day", st.totals.reporting_day + " · deviations today " + st.totals.today_policy_deviations],
+      ["Control center", hub + (st.control_center.error ? " · " + st.control_center.error : "")],
+      ["Last sync", st.sync.last_success_at || "never"],
+      ["Storage", st.storage.ok ? (st.storage.full ? "FULL" : "ok") + " · " + st.storage.records_retained + "/" + st.storage.records_capacity + " records" : "FAULT"],
+      ["Battery", st.battery.available ? st.battery.percent + "%" + (st.battery.simulated ? " (simulated)" : "") : "not available"],
+    ];
+    $("kv").innerHTML = rows.map(([k, v]) => "<dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd>").join("");
+  }
+  if (s.watch_reachable) $("screen").src = s.watch_url + "/debug/screenshot.png?t=" + Date.now();
+}
+
+function renderEvent(e) {
+  const div = document.createElement("div");
+  if (e.type === "log") { div.className = "ev logline"; div.textContent = e.at.slice(11, 23) + "  " + e.message; return div; }
+  div.className = "ev";
+  const cls = e.status === null ? "se" : "s" + String(e.status)[0];
+  let sum = "";
+  const r = e.response;
+  if (r && typeof r === "object") {
+    if (r.decision && r.decision_id) sum = r.decision + " · " + r.reason_code;
+    else if ("counted" in r) sum = r.status + (r.policy_deviation ? " · deviation" : "") + " · today " + (r.totals ? r.totals.today : "?");
+    else if (r.error) sum = r.error.code + ": " + r.error.message;
+  } else if (e.error) sum = e.error;
+  div.innerHTML = '<div class="h"><span class="m">' + esc(e.at.slice(11, 23)) + "</span><span>" + esc(e.method) +
+    "</span><span>" + esc(e.path) + ' <span class="m">' + esc(sum) + (e.note ? " — " + esc(e.note) : "") + "</span></span>" +
+    '<span class="' + cls + '">' + esc(e.status === null ? "ERR" : e.status) + '</span><span class="m">' + e.ms.toFixed(1) + " ms</span></div>";
+  div.addEventListener("click", () => {
+    const ex = div.querySelector("pre");
+    if (ex) { ex.remove(); return; }
+    const pre = document.createElement("pre");
+    pre.textContent = "→ " + (typeof e.request === "string" ? e.request : JSON.stringify(e.request, null, 2)) +
+      "\n← " + (typeof e.response === "string" ? e.response : JSON.stringify(e.response, null, 2));
+    div.appendChild(pre);
+  });
+  return div;
+}
+
+async function pollEvents() {
+  try {
+    const { events } = await api("/api/events?after=" + lastEvent);
+    const log = $("log");
+    for (const e of events) { log.prepend(renderEvent(e)); lastEvent = e.id; }
+    while (log.children.length > 300) log.lastChild.remove();
+  } catch (e) {}
+}
+
+function showDecision(res) {
+  const d = res.decision;
+  lastApple = res.apple_id; lastDecision = d;
+  if (!d) { flash("No decision received (" + (res.errors.join("; ") || "error") + ")"); return; }
+  $("verdict").innerHTML = '<div class="big ' + d.decision + '">' + d.decision + "</div>" +
+    "<div>" + esc(d.reason_code) + " — " + esc(d.reason) + "</div>" +
+    '<div class="note">' + esc(res.apple_id) + " · " + esc(d.decision_id) + " · policy " + esc(d.policy_version) + "</div>";
+}
+
+async function loadScenarios() {
+  const { scenarios } = await api("/api/scenarios");
+  $("scenarios").innerHTML = "";
+  for (const sc of scenarios) {
+    const row = document.createElement("div"); row.className = "sc";
+    row.innerHTML = "<div><b>" + esc(sc.name) + "</b><span>" + esc(sc.description) + "</span></div>";
+    const b = document.createElement("button"); b.textContent = "Run"; b.dataset.scenario = sc.name;
+    b.onclick = () => api("/api/scenario", { name: sc.name, seed: +$("sc-seed").value }).then(refresh).catch(e => alert(e.message));
+    row.appendChild(b); $("scenarios").appendChild(row);
+  }
+}
+
+$("m-rip").oninput = () => $("o-rip").textContent = (+$("m-rip").value).toFixed(2);
+$("m-conf").oninput = () => $("o-conf").textContent = (+$("m-conf").value).toFixed(2);
+$("btn-auto").onclick = () => api("/api/auto", { seed: +$("auto-seed").value }).then(refresh).catch(e => alert(e.message));
+$("btn-stop").onclick = () => api("/api/stop", {}).then(refresh);
+$("btn-observe").onclick = async () => {
+  const body = { variety: $("m-var").value };
+  if (!$("m-omit-rip").checked) body.ripeness_score = +$("m-rip").value;
+  if (!$("m-omit-conf").checked) body.detection_confidence = +$("m-conf").value;
+  if ($("m-dmg").value !== "") body.damage_detected = $("m-dmg").value === "true";
+  try { showDecision(await api("/api/manual/observe", body)); } catch (e) { flash(e.message); }
+  refresh();
+};
+$("btn-pick").onclick = async () => {
+  try {
+    const r = await api("/api/manual/pick", { apple_id: lastApple, decision_id: lastDecision ? lastDecision.decision_id : null });
+    const resp = r.response || {};
+    $("verdict").insertAdjacentHTML("beforeend", '<div class="note">Pick → ' + esc(resp.status || r.error || r.status) +
+      (resp.policy_deviation ? " (policy deviation)" : "") + "</div>");
+  } catch (e) { flash(e.message); }
+  refresh();
+};
+$("btn-resend").onclick = async () => {
+  try { const r = await api("/api/manual/pick", { apple_id: lastApple || "-", resend_last: true });
+        $("verdict").insertAdjacentHTML("beforeend", '<div class="note">Re-sent → ' + esc((r.response || {}).status || r.status) + "</div>"); }
+  catch (e) { flash(e.message); }
+  refresh();
+};
+$("btn-hb").onclick = () => api("/api/heartbeats", { enabled: !status.heartbeats_enabled }).then(refresh);
+$("btn-outage").onclick = () => api("/api/hub-outage", { enabled: !status.hub_outage }).then(refresh).catch(e => alert(e.message));
+$("btn-restart").onclick = async () => {
+  $("btn-restart").disabled = true;
+  try { await api("/api/watch-restart", {}); } catch (e) { alert(e.message); }
+  refresh();
+};
+
+loadScenarios(); refresh(); pollEvents();
+setInterval(refresh, 1000); setInterval(pollEvents, 700);
+</script>
+</body>
+</html>
