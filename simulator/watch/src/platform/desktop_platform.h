@@ -89,6 +89,7 @@ class HttplibServer {
   void stop();
 
  private:
+  bool bind_and_listen(const std::string& host, int port);
   struct Impl;
   std::unique_ptr<Impl> impl_;
 };

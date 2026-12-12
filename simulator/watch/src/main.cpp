@@ -18,6 +18,10 @@
 #include <string>
 #include <thread>
 
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 #include "core/time_util.h"
 #include "core/watch_core.h"
 #include "hal/buttons.h"
@@ -33,6 +37,24 @@ using namespace elma;
 namespace {
 
 std::atomic<bool> g_quit{false};
+std::atomic<bool> g_restart{false};
+
+// Re-launches this executable with the same command line (simulator-only
+// "watch restart" used by demos and tests; the new process re-reads storage).
+void relaunch_self() {
+#ifdef _WIN32
+  STARTUPINFOW si{};
+  si.cb = sizeof si;
+  PROCESS_INFORMATION pi{};
+  std::wstring cmd = GetCommandLineW();
+  if (CreateProcessW(nullptr, &cmd[0], nullptr, nullptr, TRUE, 0, nullptr, nullptr, &si, &pi)) {
+    CloseHandle(pi.hThread);
+    CloseHandle(pi.hProcess);
+  } else {
+    std::fprintf(stderr, "[watch] relaunch failed (%lu)\n", GetLastError());
+  }
+#endif
+}
 
 struct Options {
   std::string device_id = "watch-sim-01";
@@ -47,6 +69,7 @@ struct Options {
   bool headless = false;
   bool debug_api = true;
   std::string screenshot_dir = "screenshots";
+  std::string pid_file;
   bool battery = true;
   int battery_percent = 87;
   WatchConfig cfg;
@@ -71,6 +94,7 @@ void usage() {
       "  --headless                no window (automated tests); UI still renders\n"
       "  --no-debug-api            disable simulator-only /debug/* endpoints\n"
       "  --screenshot-dir DIR      where F12 screenshots go (default screenshots)\n"
+      "  --pid-file FILE           write the process id (used by stop-demo.ps1)\n"
       "Secrets are read from the environment, never from flags:\n"
       "  ELMA_HUB_TOKEN            bearer token for the control center\n"
       "  ELMA_CAMERA_TOKEN         bearer token required from cameras/clients (optional)\n");
@@ -107,6 +131,7 @@ bool parse(int argc, char** argv, Options& o) {
     else if (a == "--headless") o.headless = true;
     else if (a == "--no-debug-api") o.debug_api = false;
     else if (a == "--screenshot-dir" && next(v)) o.screenshot_dir = v;
+    else if (a == "--pid-file" && next(v)) o.pid_file = v;
     else {
       std::fprintf(stderr, "Unknown or incomplete option: %s\n", a.c_str());
       usage();
@@ -220,6 +245,11 @@ int main(int argc, char** argv) {
                               r.content_type = "image/png";
                               return r;
                             }});
+    server.add_debug_route({"POST", "/debug/restart", [&](const HttpRequest&) {
+                              g_restart = true;
+                              g_quit = true;
+                              return HttpResponse{202, "{\"status\":\"restarting\"}"};
+                            }});
     server.add_debug_route({"POST", "/debug/button", [&](const HttpRequest& req) {
                               // body: {"button":"primary"|"secondary","press":"short"|"long"}
                               hal::ButtonEvent ev{hal::Button::Primary, hal::Press::Short};
@@ -232,9 +262,23 @@ int main(int argc, char** argv) {
                               return HttpResponse{202, "{\"status\":\"queued\"}"};
                             }});
   }
-  if (!server.start(opt.host, opt.port)) {
+  // A restarted instance may briefly race the previous one for the port.
+  bool bound = false;
+  for (int attempt = 0; attempt < 40 && !bound; ++attempt) {
+    bound = server.start(opt.host, opt.port);
+    if (!bound) std::this_thread::sleep_for(std::chrono::milliseconds(250));
+  }
+  if (!bound) {
     std::fprintf(stderr, "[watch] ERROR: cannot bind watch API on %s:%d (port in use?)\n", opt.host.c_str(), opt.port);
     return 4;
+  }
+  if (!opt.pid_file.empty()) {
+    if (std::FILE* f = std::fopen(opt.pid_file.c_str(), "wb")) {
+#ifdef _WIN32
+      std::fprintf(f, "%lu\n", GetCurrentProcessId());
+#endif
+      std::fclose(f);
+    }
   }
   std::printf("[watch] API listening on http://%s:%d  hub=%s  camera-auth=%s\n", opt.host.c_str(), opt.port,
               opt.cfg.hub_base_url.empty() ? "(disabled)" : opt.cfg.hub_base_url.c_str(),
@@ -318,9 +362,10 @@ int main(int argc, char** argv) {
     std::this_thread::sleep_for(std::chrono::milliseconds(8));
   }
 
-  std::printf("[watch] shutting down\n");
+  std::printf("[watch] shutting down%s\n", g_restart ? " for restart" : "");
   server.stop();
   if (sync_thread.joinable()) sync_thread.join();
   window.reset();
+  if (g_restart) relaunch_self();
   return 0;
 }

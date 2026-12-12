@@ -122,6 +122,7 @@ struct HttplibServer::Impl {
   httplib::Server svr;
   std::thread thread;
   std::vector<DebugRoute> debug;
+  bool configured = false;
   Impl(ApiRouter& r, size_t m) : router(r), max_body(m) {}
 };
 
@@ -139,6 +140,8 @@ static void reply(httplib::Response& res, const HttpResponse& r) {
 
 bool HttplibServer::start(const std::string& host, int port) {
   Impl* im = impl_.get();
+  if (im->configured) return bind_and_listen(host, port);
+  im->configured = true;
   im->svr.set_payload_max_length(im->max_body);
   im->svr.set_read_timeout(5, 0);
   im->svr.set_write_timeout(5, 0);
@@ -170,6 +173,11 @@ bool HttplibServer::start(const std::string& host, int port) {
   im->svr.Put(".*", handler);
   im->svr.Delete(".*", handler);
   im->svr.Patch(".*", handler);
+  return bind_and_listen(host, port);
+}
+
+bool HttplibServer::bind_and_listen(const std::string& host, int port) {
+  Impl* im = impl_.get();
   if (!im->svr.bind_to_port(host, port)) return false;
   im->thread = std::thread([im] { im->svr.listen_after_bind(); });
   return true;
