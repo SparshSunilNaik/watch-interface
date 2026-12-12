@@ -1,6 +1,11 @@
 #include "sdl_window.h"
 
 #include <SDL.h>
+#include <SDL_syswm.h>
+
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 namespace elma::desktop {
 
@@ -24,6 +29,17 @@ bool SdlWindow::open(const std::string& title, std::string& error) {
     error = SDL_GetError();
     return false;
   }
+#ifdef _WIN32
+  // When a launcher starts us with a hidden console (STARTUPINFO SW_HIDE),
+  // Windows applies that show state to the first ShowWindow call - which
+  // would hide this window. The second call is honoured, so show it again.
+  SDL_SysWMinfo wm;
+  SDL_VERSION(&wm.version);
+  if (SDL_GetWindowWMInfo(win_, &wm) && wm.subsystem == SDL_SYSWM_WINDOWS) {
+    ShowWindow(wm.info.win.window, SW_SHOWNORMAL);
+    SetForegroundWindow(wm.info.win.window);
+  }
+#endif
   ren_ = SDL_CreateRenderer(win_, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
   if (!ren_) ren_ = SDL_CreateRenderer(win_, -1, SDL_RENDERER_SOFTWARE);
   if (!ren_) {
