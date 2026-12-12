@@ -12,6 +12,7 @@ __pycache__/
 build/
 firmware/.pio/
 control-center/frontend/dist/
+site/dist/
 *.exe
 *.dll
 *.o
@@ -38,4 +39,7 @@ Thumbs.db
 # Video production working data (captures, generated data, renders)
 tools/video/.work/
 tools/video/compose/data.js
+tools/video/walkthrough/compose/data.js
 *.mp4
+# Web copies of the two videos, served by the GitHub Pages site
+!site/public/videos/*.mp4

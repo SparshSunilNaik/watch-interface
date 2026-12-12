@@ -1,0 +1,351 @@
+{
+ "source": "Recorded from the running desktop software (watch simulator + camera simulator), software walkthrough capture.",
+ "observations": [
+  {
+   "request": {
+    "schema_version": "1.0",
+    "event_id": "det-camera-001-1d07e8-00001",
+    "camera_id": "camera-001",
+    "apple_id": "apple-1d07e8-0001",
+    "observed_at": "2026-12-12T11:55:37.136Z",
+    "attributes": {
+     "ripeness_score": 0.94,
+     "detection_confidence": 0.97,
+     "damage_detected": false,
+     "variety": "Gala"
+    }
+   },
+   "status": 200,
+   "response": {
+    "schema_version": "1.0",
+    "decision_id": "dec-0001-000001",
+    "detection_event_id": "det-camera-001-1d07e8-00001",
+    "apple_id": "apple-1d07e8-0001",
+    "decision": "PICK",
+    "reason_code": "DEMO_POLICY_PASSED",
+    "reason": "Apple meets configured picking criteria",
+    "policy_version": "demo-1.0",
+    "decided_at": "2026-12-12T11:55:37.136Z",
+    "device_id": "watch-sim-01",
+    "repeat_observation": false,
+    "replayed": false
+   },
+   "short_reason": "Ripe and clean"
+  },
+  {
+   "request": {
+    "schema_version": "1.0",
+    "event_id": "det-camera-001-1d07e8-00002",
+    "camera_id": "camera-001",
+    "apple_id": "apple-1d07e8-0002",
+    "observed_at": "2026-12-12T11:55:42.444Z",
+    "attributes": {
+     "ripeness_score": 0.52,
+     "detection_confidence": 0.95,
+     "damage_detected": false,
+     "variety": "Fuji"
+    }
+   },
+   "status": 200,
+   "response": {
+    "schema_version": "1.0",
+    "decision_id": "dec-0001-000002",
+    "detection_event_id": "det-camera-001-1d07e8-00002",
+    "apple_id": "apple-1d07e8-0002",
+    "decision": "SKIP",
+    "reason_code": "BELOW_RIPENESS_THRESHOLD",
+    "reason": "Ripeness below configured threshold",
+    "policy_version": "demo-1.0",
+    "decided_at": "2026-12-12T11:55:42.445Z",
+    "device_id": "watch-sim-01",
+    "repeat_observation": false,
+    "replayed": false
+   },
+   "short_reason": "Not ripe yet"
+  },
+  {
+   "request": {
+    "schema_version": "1.0",
+    "event_id": "det-camera-001-1d07e8-00003",
+    "camera_id": "camera-001",
+    "apple_id": "apple-1d07e8-0003",
+    "observed_at": "2026-12-12T11:55:47.776Z",
+    "attributes": {
+     "ripeness_score": 0.93,
+     "detection_confidence": 0.96,
+     "damage_detected": true,
+     "variety": "Honeycrisp"
+    }
+   },
+   "status": 200,
+   "response": {
+    "schema_version": "1.0",
+    "decision_id": "dec-0001-000003",
+    "detection_event_id": "det-camera-001-1d07e8-00003",
+    "apple_id": "apple-1d07e8-0003",
+    "decision": "SKIP",
+    "reason_code": "DAMAGE_DETECTED",
+    "reason": "Damage detected on apple",
+    "policy_version": "demo-1.0",
+    "decided_at": "2026-12-12T11:55:47.776Z",
+    "device_id": "watch-sim-01",
+    "repeat_observation": false,
+    "replayed": false
+   },
+   "short_reason": "Damaged apple"
+  },
+  {
+   "request": {
+    "schema_version": "1.0",
+    "event_id": "det-camera-001-1d07e8-00004",
+    "camera_id": "camera-001",
+    "apple_id": "apple-1d07e8-0004",
+    "observed_at": "2026-12-12T11:55:53.245Z",
+    "attributes": {
+     "ripeness_score": 0.95,
+     "detection_confidence": 0.98,
+     "damage_detected": false,
+     "variety": "Gala"
+    }
+   },
+   "status": 200,
+   "response": {
+    "schema_version": "1.0",
+    "decision_id": "dec-0001-000004",
+    "detection_event_id": "det-camera-001-1d07e8-00004",
+    "apple_id": "apple-1d07e8-0004",
+    "decision": "PICK",
+    "reason_code": "DEMO_POLICY_PASSED",
+    "reason": "Apple meets configured picking criteria",
+    "policy_version": "demo-1.0",
+    "decided_at": "2026-12-12T11:55:53.246Z",
+    "device_id": "watch-sim-01",
+    "repeat_observation": false,
+    "replayed": false
+   },
+   "short_reason": "Ripe and clean"
+  },
+  {
+   "request": {
+    "schema_version": "1.0",
+    "event_id": "det-camera-001-1d07e8-00006",
+    "camera_id": "camera-001",
+    "apple_id": "apple-1d07e8-0005",
+    "observed_at": "2026-12-12T11:56:02.767Z",
+    "attributes": {
+     "ripeness_score": 0.91,
+     "detection_confidence": 0.97,
+     "damage_detected": false,
+     "variety": "Honeycrisp"
+    }
+   },
+   "status": 200,
+   "response": {
+    "schema_version": "1.0",
+    "decision_id": "dec-0001-000005",
+    "detection_event_id": "det-camera-001-1d07e8-00006",
+    "apple_id": "apple-1d07e8-0005",
+    "decision": "PICK",
+    "reason_code": "DEMO_POLICY_PASSED",
+    "reason": "Apple meets configured picking criteria",
+    "policy_version": "demo-1.0",
+    "decided_at": "2026-12-12T11:56:02.767Z",
+    "device_id": "watch-sim-01",
+    "repeat_observation": false,
+    "replayed": false
+   },
+   "short_reason": "Ripe and clean"
+  },
+  {
+   "request": {
+    "schema_version": "1.0",
+    "event_id": "det-camera-001-1d07e8-00008",
+    "camera_id": "camera-001",
+    "apple_id": "apple-1d07e8-0006",
+    "observed_at": "2026-12-12T11:56:25.189Z",
+    "attributes": {
+     "ripeness_score": 0.96,
+     "detection_confidence": 0.98,
+     "damage_detected": false,
+     "variety": "Gala"
+    }
+   },
+   "status": 200,
+   "response": {
+    "schema_version": "1.0",
+    "decision_id": "dec-0001-000006",
+    "detection_event_id": "det-camera-001-1d07e8-00008",
+    "apple_id": "apple-1d07e8-0006",
+    "decision": "PICK",
+    "reason_code": "DEMO_POLICY_PASSED",
+    "reason": "Apple meets configured picking criteria",
+    "policy_version": "demo-1.0",
+    "decided_at": "2026-12-12T11:56:25.189Z",
+    "device_id": "watch-sim-01",
+    "repeat_observation": false,
+    "replayed": false
+   },
+   "short_reason": "Ripe and clean"
+  },
+  {
+   "request": {
+    "schema_version": "1.0",
+    "event_id": "det-camera-001-1d07e8-00010",
+    "camera_id": "camera-001",
+    "apple_id": "apple-1d07e8-0007",
+    "observed_at": "2026-12-12T11:56:30.509Z",
+    "attributes": {
+     "ripeness_score": 0.9,
+     "detection_confidence": 0.7,
+     "damage_detected": false,
+     "variety": "Fuji"
+    }
+   },
+   "status": 200,
+   "response": {
+    "schema_version": "1.0",
+    "decision_id": "dec-0001-000007",
+    "detection_event_id": "det-camera-001-1d07e8-00010",
+    "apple_id": "apple-1d07e8-0007",
+    "decision": "SKIP",
+    "reason_code": "LOW_DETECTION_CONFIDENCE",
+    "reason": "Detection confidence below configured threshold",
+    "policy_version": "demo-1.0",
+    "decided_at": "2026-12-12T11:56:30.510Z",
+    "device_id": "watch-sim-01",
+    "repeat_observation": false,
+    "replayed": false
+   },
+   "short_reason": "Unsure detection"
+  },
+  {
+   "request": {
+    "schema_version": "1.0",
+    "event_id": "det-camera-001-1d07e8-00011",
+    "camera_id": "camera-001",
+    "apple_id": "apple-1d07e8-0008",
+    "observed_at": "2026-12-12T11:56:35.825Z",
+    "attributes": {
+     "ripeness_score": 0.92,
+     "detection_confidence": 0.97,
+     "damage_detected": false,
+     "variety": "Honeycrisp"
+    }
+   },
+   "status": 200,
+   "response": {
+    "schema_version": "1.0",
+    "decision_id": "dec-0001-000008",
+    "detection_event_id": "det-camera-001-1d07e8-00011",
+    "apple_id": "apple-1d07e8-0008",
+    "decision": "PICK",
+    "reason_code": "DEMO_POLICY_PASSED",
+    "reason": "Apple meets configured picking criteria",
+    "policy_version": "demo-1.0",
+    "decided_at": "2026-12-12T11:56:35.826Z",
+    "device_id": "watch-sim-01",
+    "repeat_observation": false,
+    "replayed": false
+   },
+   "short_reason": "Ripe and clean"
+  },
+  {
+   "request": {
+    "schema_version": "1.0",
+    "event_id": "det-camera-001-1d07e8-00013",
+    "camera_id": "camera-001",
+    "apple_id": "apple-1d07e8-0009",
+    "observed_at": "2026-12-12T11:56:41.142Z",
+    "attributes": {
+     "ripeness_score": 0.95,
+     "detection_confidence": 0.96,
+     "damage_detected": false,
+     "variety": "Gala"
+    }
+   },
+   "status": 200,
+   "response": {
+    "schema_version": "1.0",
+    "decision_id": "dec-0001-000009",
+    "detection_event_id": "det-camera-001-1d07e8-00013",
+    "apple_id": "apple-1d07e8-0009",
+    "decision": "PICK",
+    "reason_code": "DEMO_POLICY_PASSED",
+    "reason": "Apple meets configured picking criteria",
+    "policy_version": "demo-1.0",
+    "decided_at": "2026-12-12T11:56:41.143Z",
+    "device_id": "watch-sim-01",
+    "repeat_observation": false,
+    "replayed": false
+   },
+   "short_reason": "Ripe and clean"
+  }
+ ],
+ "harvest": {
+  "request": {
+   "schema_version": "1.0",
+   "event_id": "pick-camera-001-1d07e8-00005",
+   "camera_id": "camera-001",
+   "apple_id": "apple-1d07e8-0004",
+   "decision_id": "dec-0001-000004",
+   "event_type": "apple.picked",
+   "occurred_at": "2026-12-12T11:55:58.458Z",
+   "confirmation_confidence": 0.97
+  },
+  "status": 201,
+  "response": {
+   "schema_version": "1.0",
+   "harvest_event_id": "pick-camera-001-1d07e8-00005",
+   "apple_id": "apple-1d07e8-0004",
+   "status": "recorded",
+   "counted": true,
+   "record_id": "watch-sim-01-r0000001",
+   "decision": "PICK",
+   "decision_known": true,
+   "policy_deviation": false,
+   "session_id": "ses-20261212-0001-01",
+   "message": "Harvest recorded",
+   "totals": {
+    "reporting_day": "2026-12-12",
+    "today": 1,
+    "today_policy_deviations": 0,
+    "session": 1,
+    "session_policy_deviations": 0,
+    "lifetime": 1
+   },
+   "sync_pending": 1
+  }
+ },
+ "duplicate": {
+  "request": {
+   "schema_version": "1.0",
+   "event_id": "pick-camera-001-1d07e8-00014",
+   "camera_id": "camera-001",
+   "apple_id": "apple-1d07e8-0009",
+   "decision_id": "dec-0001-000009",
+   "event_type": "apple.picked",
+   "occurred_at": "2026-12-12T11:56:43.644Z",
+   "confirmation_confidence": 0.97
+  },
+  "status": 200,
+  "response": {
+   "schema_version": "1.0",
+   "harvest_event_id": "pick-camera-001-1d07e8-00014",
+   "apple_id": "apple-1d07e8-0009",
+   "status": "duplicate",
+   "counted": false,
+   "duplicate_of": "watch-sim-01-r0000005",
+   "reason_code": "DUPLICATE_EVENT",
+   "message": "Harvest event already recorded",
+   "totals": {
+    "reporting_day": "2026-12-12",
+    "today": 5,
+    "today_policy_deviations": 0,
+    "session": 5,
+    "session_policy_deviations": 0,
+    "lifetime": 5
+   },
+   "sync_pending": 0
+  }
+ }
+}

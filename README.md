@@ -44,6 +44,26 @@ Stop: `powershell -ExecutionPolicy Bypass -File scripts\stop-demo.ps1`.
 Tests: `powershell -ExecutionPolicy Bypass -File scripts\test-all.ps1`.
 Firmware: `powershell -ExecutionPolicy Bypass -File scripts\build-firmware.ps1 -All` (after `bootstrap.ps1 -WithFirmware`).
 
+## Website and videos
+
+**Showcase site:** <https://sparshsunilnaik.github.io/watch-interface/> — the
+workflow, the product film, a browser-only simulation of the watch's counting
+rules, the recorded software walkthrough, the architecture and test results.
+Source in [`site/`](site/README.md) (React + TypeScript + Vite), deployed by
+`.github/workflows/deploy-pages.yml`.
+
+```powershell
+cd site
+npm ci
+npm run dev       # http://127.0.0.1:5174/watch-interface/
+npm run build     # production build in site/dist
+npm run preview   # http://127.0.0.1:4173/watch-interface/
+```
+
+The two videos (product film, 1:50; software walkthrough, 2:32) are recordings
+of the desktop simulation and are served from `site/public/videos/`. How they
+were made: [tools/video](tools/video/README.md).
+
 ## Layout
 
 ```
@@ -57,6 +77,8 @@ contracts/       JSON schemas and examples (protocol 1.0)
 tests/           unit/ (C++), integration/, e2e/ (Python)
 scripts/         bootstrap, build, test, demo start/stop
 docs/            documentation (below)
+site/            GitHub Pages showcase website (static)
+tools/video/     tooling that recorded and rendered the two videos
 ```
 
 ## Documentation
