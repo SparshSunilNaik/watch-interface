@@ -184,7 +184,8 @@ bool HarvestLedger::load_records(std::string& diag, bool& needs_rewrite) {
   next_seq_ = std::max(ctx.max_seq, archived_.below_seq > 0 ? archived_.below_seq - 1 : 0) + 1;
   if (ctx.corrupt) {
     char buf[96];
-    std::snprintf(buf, sizeof buf, "records.log: %u corrupt/torn line(s) skipped and file repaired; ", ctx.corrupt);
+    std::snprintf(buf, sizeof buf, "records.log: %lu corrupt/torn line(s) skipped and file repaired; ",
+                  static_cast<unsigned long>(ctx.corrupt));
     diag += buf;
     needs_rewrite = true;
   }

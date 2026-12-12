@@ -112,8 +112,9 @@ void setup() {
                              std::unique_ptr<DecisionPolicy>(new DemoThresholdPolicy(cfg.policy))));
   bool storage_ok = fs_ok && g_core->start();  // the UI shows the fault screen if this fails
   Snapshot s = g_core->snapshot();
-  Serial.printf("[elma] device=%s storage=%s lifetime=%llu today=%u\n", s.device_id.c_str(),
-                storage_ok ? "ok" : "FAULT", static_cast<unsigned long long>(s.counts.lifetime), s.counts.day);
+  Serial.printf("[elma] device=%s storage=%s lifetime=%llu today=%lu\n", s.device_id.c_str(),
+                storage_ok ? "ok" : "FAULT", static_cast<unsigned long long>(s.counts.lifetime),
+                static_cast<unsigned long>(s.counts.day));
 
   lv_init();
   lv_tick_set_cb(lv_tick);
