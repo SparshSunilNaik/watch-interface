@@ -70,14 +70,16 @@ function Wait-Healthy([string]$Name, [string]$Url, $Proc, [int]$TimeoutSec = 40)
 }
 
 function Start-DemoProcess([string]$Name, [string]$Exe, [string[]]$Arguments, [string]$Log) {
-  # Windows PowerShell 5.1 joins ArgumentList with spaces without quoting.
-  $quoted = $Arguments | ForEach-Object { if ($_ -match '\s') { '"' + $_ + '"' } else { $_ } }
-  $p = @{ FilePath = $Exe; ArgumentList = $quoted; WorkingDirectory = $Root; PassThru = $true }
-  # Console windows stay hidden; the watch simulator re-shows its own window.
-  $p.WindowStyle = 'Hidden'
-  $p.RedirectStandardOutput = Join-Path $Logs "$Log.log"
-  $p.RedirectStandardError = Join-Path $Logs "$Log.err.log"
-  $proc = Start-Process @p
+  # Launched through ShellExecute (cmd /c ... > log) so that the service never
+  # inherits this script's console or pipe handles: a caller that pipes the
+  # launcher's output (CI, another script) then sees it finish normally.
+  # The environment (tokens) is inherited; the console window stays hidden and
+  # the watch simulator re-shows its own window.
+  $q = { param($a) if ($a -match '[\s&|<>^]') { '"' + $a + '"' } else { $a } }
+  $cmdLine = '"' + $Exe + '" ' + (($Arguments | ForEach-Object { & $q $_ }) -join ' ') +
+    ' 1>"' + (Join-Path $Logs "$Log.log") + '" 2>"' + (Join-Path $Logs "$Log.err.log") + '"'
+  $proc = Start-Process -FilePath $env:ComSpec -ArgumentList '/d', '/s', '/c', ('"' + $cmdLine + '"') `
+    -WorkingDirectory $Root -WindowStyle Hidden -PassThru
   Write-Host "    started $Name (pid $($proc.Id))"
   return $proc
 }
