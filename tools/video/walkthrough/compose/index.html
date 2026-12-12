@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Elma Harvesting Watch - software walkthrough</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div class="bg"></div>
+
+  <!-- persistent chrome -->
+  <header id="rail">
+    <div class="brand"><b>ELMA</b><span>Software walkthrough</span></div>
+    <ol class="chapters" id="chapters">
+      <li data-part="1"><i>01</i>Observe</li>
+      <li data-part="2"><i>02</i>Count</li>
+      <li data-part="3"><i>03</i>Synchronize</li>
+      <li data-part="4"><i>04</i>Offline</li>
+      <li data-part="5"><i>05</i>Reliability</li>
+      <li data-part="6"><i>06</i>Handover</li>
+    </ol>
+    <div class="rec" id="rec"><span class="dot"></span><span id="rec-text">recorded live</span></div>
+  </header>
+
+  <footer id="caption">
+    <span class="cap-part" id="cap-part"></span>
+    <span class="cap-text" id="cap-text"></span>
+  </footer>
+
+  <!-- the native simulator window, captured with PrintWindow -->
+  <div id="native">
+    <div class="native-label" id="native-label"></div>
+    <div class="native-frame"><img id="native-img" alt=""></div>
+    <div class="native-gone" id="native-gone"><span>Window closed</span><small id="native-gone-text">process terminated</small></div>
+  </div>
+
+  <!-- 0 title -->
+  <section class="scene" id="sc-title">
+    <p class="eyebrow">Elma Harvesting Watch</p>
+    <h1>See it working.</h1>
+    <p class="lede">The real software, recorded end to end: camera observation, decision,<br>confirmed harvest, synchronization, an outage and a restart.</p>
+    <p class="scope">Desktop simulation &middot; simulated camera &middot; mock control center &middot; physical ESP32 hardware validation pending</p>
+  </section>
+
+  <!-- opening: the three processes -->
+  <section class="scene" id="sc-open">
+    <div class="col-right">
+      <div class="panel-label" id="open-cam-label"></div>
+      <div class="crop" id="open-console"><img alt=""></div>
+      <div class="panel-label" id="open-cc-label"></div>
+      <div class="crop" id="open-dashboard"><img alt=""></div>
+    </div>
+  </section>
+
+  <!-- part 1: observation -> decision -->
+  <section class="scene" id="sc-p1">
+    <div class="col-right">
+      <h2>The camera observes. <em>The watch decides.</em></h2>
+      <div class="pair">
+        <div class="card json" id="p1-req"><div class="card-head"><span class="tag">camera &rarr; watch</span><span class="mono" id="p1-req-path"></span></div><pre></pre></div>
+        <div class="card json" id="p1-res"><div class="card-head"><span class="tag good" id="p1-res-tag">watch &rarr; camera</span><span class="mono">same HTTP response</span></div><pre></pre></div>
+      </div>
+      <p class="note" id="p1-note">Decision policy <span class="mono">demo-1.0</span>: configurable demonstration thresholds, not agronomic advice.</p>
+    </div>
+  </section>
+
+  <!-- part 2: only confirmed picks count -->
+  <section class="scene" id="sc-p2">
+    <div class="col-right">
+      <h2>A decision is not a harvest. <em>Only a confirmed pick counts.</em></h2>
+      <table class="ledger" id="ledger">
+        <thead><tr><th>Capture</th><th>Message from the camera</th><th>Apple</th><th>Watch answer</th><th class="num">Picked today</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="note">Detections and PICK decisions never change a count. An <span class="mono">apple.picked</span> confirmation is counted once, after it is stored.</p>
+    </div>
+  </section>
+
+  <!-- part 3: control center receives the records -->
+  <section class="scene" id="sc-p3">
+    <div class="col-right">
+      <h2>Every confirmed pick reaches the control center.</h2>
+      <div class="panel-label">Mock control center &middot; live dashboard</div>
+      <div class="crop" id="p3-events"><img alt=""></div>
+      <div class="crop" id="p3-device"><img alt=""></div>
+      <div class="match" id="p3-match"></div>
+    </div>
+  </section>
+
+  <!-- part 4: control center process stopped -->
+  <section class="scene" id="sc-p4">
+    <div class="col-right">
+      <h2 id="p4-h">The control center goes down. <em>Harvesting does not.</em></h2>
+      <div class="card proc" id="p4-proc">
+        <div class="proc-row"><span class="proc-name">Mock control center</span><span class="mono dim">python -m elma_control_center &middot; port 8710</span><span class="pill" id="p4-proc-pill"></span></div>
+        <div class="proc-row"><span class="mono dim">GET 127.0.0.1:8710/health</span><span class="mono" id="p4-probe"></span></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="p4-today"></b><span>Watch &middot; picked today</span></div>
+        <div class="stat"><b id="p4-pending"></b><span>Queued on the watch</span></div>
+        <div class="stat"><b id="p4-cc"></b><span>Stored by the control center</span></div>
+      </div>
+      <div class="panel-label">Mock control center &middot; dashboard as recorded</div>
+      <div class="crop" id="p4-dash"><img alt=""></div>
+    </div>
+  </section>
+
+  <!-- part 5a: identical event re-sent -->
+  <section class="scene" id="sc-p5a">
+    <div class="col-right">
+      <h2>The same event, sent twice. <em>Counted once.</em></h2>
+      <div class="pair">
+        <div class="card json" id="p5-req"><div class="card-head"><span class="tag">camera &rarr; watch</span><span class="mono">apple.picked, re-sent</span></div><pre></pre><div class="pre-note" id="p5-req-t"></div></div>
+        <div class="card json" id="p5-res"><div class="card-head"><span class="tag warn" id="p5-res-tag">watch &rarr; camera</span><span class="mono">response</span></div><pre></pre></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- part 5b: watch process killed and relaunched -->
+  <section class="scene" id="sc-p5b">
+    <div class="col-right">
+      <h2>Force-terminated and restarted. <em>The counts come back from storage.</em></h2>
+      <div class="card proc">
+        <div class="proc-row"><span class="proc-name">Watch simulator</span><span class="mono dim">elma_watch_sim.exe &middot; port 8711</span><span class="pill" id="p5-proc-pill"></span></div>
+        <div class="proc-row"><span class="mono dim" id="p5-proc-detail"></span></div>
+      </div>
+      <div class="compare">
+        <div class="cmp" id="p5-before"><span class="cmp-h">Before termination</span><div class="cmp-v"></div></div>
+        <div class="cmp" id="p5-after"><span class="cmp-h">After relaunch</span><div class="cmp-v"></div></div>
+      </div>
+      <p class="note">Every record is flushed to local storage before the camera receives <span class="mono">201</span>. This run tests a forced process termination, not a power cut.</p>
+    </div>
+  </section>
+
+  <!-- handover -->
+  <section class="scene" id="sc-hand">
+    <div class="hand-title"><p class="eyebrow">Engineering handover</p><h2 id="hand-h"></h2><p class="sub" id="hand-sub"></p></div>
+    <div class="shot" id="hand-repo"><img src="" alt=""></div>
+    <div class="shot" id="hand-contracts"><img src="" alt=""></div>
+    <div class="shot" id="hand-porting"><img src="" alt=""></div>
+    <div class="card term" id="hand-fw"><div class="card-head"><span class="tag">PowerShell</span><span class="mono">scripts\build-firmware.ps1 -All</span></div><div class="term-body" id="fw-body"></div></div>
+  </section>
+
+  <!-- end card -->
+  <section class="scene" id="sc-end">
+    <h1 class="end-h">Elma Harvesting Watch</h1>
+    <div class="rule"></div>
+    <p class="end-sub">Software demonstration</p>
+    <p class="end-by">Prepared by Sparsh Naik.</p>
+    <p class="scope">Desktop simulation. Physical ESP32 hardware validation pending.</p>
+  </section>
+</div>
+<script src="data.js"></script>
+<script src="video.js"></script>
+</body>
+</html>

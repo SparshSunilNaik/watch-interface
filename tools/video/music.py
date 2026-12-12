@@ -5,7 +5,7 @@
 a quiet low pulse, sparse plucks, and soft in-key chimes timed to real events
 in the footage (PICK/SKIP appearing, confirmations, resync).
 
-Usage: python music.py out.wav
+Usage: python music.py out.wav [film|walkthrough]   (default: film)
 """
 from __future__ import annotations
 
@@ -104,7 +104,32 @@ def reverb(x, seconds=3.2, mix=0.32):
     return x * (1 - mix) + wet * mix * 1.6
 
 
-def main(out: str) -> None:
+FILM = {
+    "duration": 110.0, "chord_step_until": 96, "final_chord_at": 102, "pulse": (19.0, 96.0), "pulse_strong": (32, 81),
+    "arp": (32.0, 81.0),
+    # chimes at events in the edit: decisions, confirmations, resync
+    "events": [(9.6, "E5", .05), (11.0, "A5", .07), (13.0, "E5", .05), (14.6, "C6", .05),
+               (33.29, "A5", .09), (41.53, "E4", .08), (49.54, "A5", .08), (52.54, "E6", .07),
+               (65.92, "D4", .06), (66.71, "A5", .06), (69.41, "E6", .05), (72.35, "E6", .05), (75.24, "E6", .05),
+               (77.08, "A5", .09), (77.10, "E6", .06), (84.4, "A5", .05), (85.2, "C6", .05), (86.0, "E6", .05),
+               (103.4, "A4", .08), (103.42, "E5", .06)],
+}
+# Software walkthrough (152 s): quieter accents on the recorded events.
+WALKTHROUGH = {
+    "duration": 152.0, "chord_step_until": 136, "final_chord_at": 144, "pulse": (20.0, 126.0), "pulse_strong": (36, 102),
+    "arp": (36.0, 102.0),
+    "events": [(6.1, "E5", .04), (20.8, "A5", .05), (26.1, "E4", .05), (31.4, "E4", .05), (36.9, "A5", .05),
+               (42.1, "E6", .06), (48.9, "E6", .06), (67.5, "D4", .05), (75.4, "E6", .04), (81.0, "E6", .04),
+               (83.7, "E6", .04), (89.1, "A5", .05), (100.3, "A5", .06), (100.32, "E6", .04), (104.7, "D4", .05),
+               (113.6, "D4", .05), (118.9, "A5", .06), (126.0, "A4", .05), (144.6, "A4", .07), (144.62, "E5", .05)],
+}
+
+
+def main(out: str, cfg: dict = FILM) -> None:
+    global DUR, N, t_all
+    DUR = cfg["duration"]
+    N = int(SR * DUR)
+    t_all = np.arange(N) / SR
     pads = np.zeros((2, N))
     fx = np.zeros((2, N))
     # chord every 8 s (two bars); cycle of four chords
@@ -114,28 +139,24 @@ def main(out: str) -> None:
     k = 0
     while start < DUR - 2:
         length = min(10.5, DUR - start)
-        if start >= 102:  # final resolving chord into the outro
+        if start >= cfg["final_chord_at"]:  # final resolving chord into the outro
             length = DUR - start
             notes = ["A2", "E3", "A3", "C4", "E4", "B4"]
         else:
             notes = chords[k % 4]
         for j, n_ in enumerate(notes):
             add(pads, start, pad_note(hz(n_), length, 0.055), pan=(j / max(1, len(notes) - 1) - 0.5) * 0.7)
-        start += 8.0 if start < 96 else 6.0
+        start += 8.0 if start < cfg["chord_step_until"] else 6.0
         k += 1
     # low pulse on beats 1 and 3 through the product scenes
-    for b in np.arange(19.0, 96.0, 2.0):
-        add(fx, b, pulse(0.20 if 32 <= b < 81 else 0.12))
+    lo, hi = cfg["pulse_strong"]
+    for b in np.arange(*cfg["pulse"], 2.0):
+        add(fx, b, pulse(0.20 if lo <= b < hi else 0.12))
     # sparse plucked arpeggio in the footage scenes
     arp = ["A4", "E5", "C5", "G4", "B4", "E5", "D5", "A4"]
-    for i, b in enumerate(np.arange(32.0, 81.0, 1.0)):
+    for i, b in enumerate(np.arange(*cfg["arp"], 1.0)):
         add(fx, b + 0.5, pluck(hz(arp[i % len(arp)]), 0.05), pan=0.35 if i % 2 else -0.35)
-    # event chimes (times from the edit: decisions, confirmations, resync)
-    ev = [(9.6, "E5", .05), (11.0, "A5", .07), (13.0, "E5", .05), (14.6, "C6", .05),
-          (33.29, "A5", .09), (41.53, "E4", .08), (49.54, "A5", .08), (52.54, "E6", .07),
-          (65.92, "D4", .06), (66.71, "A5", .06), (69.41, "E6", .05), (72.35, "E6", .05), (75.24, "E6", .05),
-          (77.08, "A5", .09), (77.10, "E6", .06), (84.4, "A5", .05), (85.2, "C6", .05), (86.0, "E6", .05),
-          (103.4, "A4", .08), (103.42, "E5", .06)]
+    ev = cfg["events"]
     for when, note, a in ev:
         add(fx, when, chime(hz(note), a), pan=0.15)
     # intro swell
@@ -159,4 +180,4 @@ def main(out: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], WALKTHROUGH if len(sys.argv) > 2 and sys.argv[2] == "walkthrough" else FILM)
