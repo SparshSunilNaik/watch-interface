@@ -1,0 +1,8 @@
+{
+  "name": "elma-fontgen",
+  "private": true,
+  "description": "Pinned lv_font_conv used to regenerate shared/assets/fonts/*.c",
+  "dependencies": {
+    "lv_font_conv": "1.5.3"
+  }
+}
