@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://elma-labs.invalid/contracts/1.0/detection.request.schema.json",
+  "title": "Apple detection",
+  "description": "POST /api/v1/camera/detections (camera -> watch). The watch answers synchronously with a decision (decision.response). Re-sending the same event_id returns the same decision (idempotent).",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "event_id",
+    "camera_id",
+    "apple_id",
+    "observed_at",
+    "attributes"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9A-Za-z.]{1,6}$",
+      "description": "Major version 1; any 1.x minor is accepted"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    },
+    "camera_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    },
+    "apple_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "(Z|z|[+-][0-9]{2}:[0-9]{2})$",
+      "description": "RFC 3339 timestamp with time zone; the watch emits UTC with milliseconds, e.g. 2026-12-12T09:42:13.243Z"
+    },
+    "attributes": {
+      "type": "object",
+      "description": "Vision attributes. Unknown keys are accepted and preserved (forward compatible); known keys are typed.",
+      "properties": {
+        "ripeness_score": {
+          "type": "number",
+          "description": "0..1 expected; out-of-range values are answered with SKIP / INVALID_OBSERVATION"
+        },
+        "detection_confidence": {
+          "type": "number",
+          "description": "0..1 expected (see ripeness_score)"
+        },
+        "damage_detected": {
+          "type": "boolean"
+        },
+        "variety": {
+          "type": "string",
+          "maxLength": 32
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

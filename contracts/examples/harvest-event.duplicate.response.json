@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "harvest_event_id": "pick-camera-001-a34c84-00002",
+  "apple_id": "apple-a34c84-0001",
+  "status": "duplicate",
+  "counted": false,
+  "duplicate_of": "watch-sim-01-r0000001",
+  "reason_code": "DUPLICATE_EVENT",
+  "message": "Harvest event already recorded",
+  "totals": {
+    "reporting_day": "2026-12-12",
+    "today": 1,
+    "today_policy_deviations": 0,
+    "session": 1,
+    "session_policy_deviations": 0,
+    "lifetime": 1
+  },
+  "sync_pending": 0
+}

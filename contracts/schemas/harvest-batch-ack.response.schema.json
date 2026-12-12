@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://elma-labs.invalid/contracts/1.0/harvest-batch-ack.response.schema.json",
+  "title": "Batch acknowledgement",
+  "description": "200 response of POST /api/v1/harvest/batches. The watch marks a record as synced only if its record_id is listed in accepted or duplicates AND batch_id matches; anything else stays queued. Rejected records are kept on the watch and reported (never silently dropped).",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "batch_id",
+    "received_at",
+    "accepted",
+    "duplicates",
+    "rejected"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "batch_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    },
+    "received_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "(Z|z|[+-][0-9]{2}:[0-9]{2})$",
+      "description": "RFC 3339 timestamp with time zone; the watch emits UTC with milliseconds, e.g. 2026-12-12T09:42:13.243Z"
+    },
+    "accepted": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+      }
+    },
+    "duplicates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+      }
+    },
+    "rejected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "record_id",
+          "code",
+          "message"
+        ],
+        "properties": {
+          "record_id": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

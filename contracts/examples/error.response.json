@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "attributes.ripeness_score must be a number",
+    "field": "attributes.ripeness_score"
+  }
+}

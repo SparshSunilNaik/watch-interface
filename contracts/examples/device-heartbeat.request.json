@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "device_id": "watch-sim-01",
+  "sent_at": "2026-12-12T09:46:37.002Z",
+  "hardware_model": "desktop-simulator",
+  "firmware_version": "1.0.0-sim",
+  "watch_clock_valid": true,
+  "policy_version": "demo-1.0",
+  "storage_ok": true,
+  "camera": {
+    "status": "connected",
+    "camera_id": "camera-001",
+    "last_seen_at": "2026-12-12T09:46:36.800Z"
+  },
+  "sync": {
+    "pending": 0,
+    "rejected": 0,
+    "last_success_at": "2026-12-12T09:46:36.400Z"
+  },
+  "totals": {
+    "reporting_day": "2026-12-12",
+    "today": 4,
+    "session": 4,
+    "lifetime": 4,
+    "today_policy_deviations": 1
+  },
+  "session": {
+    "session_id": "ses-20261212-0001-01",
+    "active": true,
+    "started_at": "2026-12-12T09:42:13.243Z",
+    "pick_decisions": 4,
+    "skip_decisions": 3
+  },
+  "battery": {
+    "available": true,
+    "percent": 87,
+    "simulated": true
+  },
+  "current_decision": null
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "decision_id": "dec-0001-000001",
+  "detection_event_id": "det-camera-001-a34c84-00001",
+  "apple_id": "apple-a34c84-0001",
+  "decision": "PICK",
+  "reason_code": "DEMO_POLICY_PASSED",
+  "reason": "Apple meets configured picking criteria",
+  "policy_version": "demo-1.0",
+  "decided_at": "2026-12-12T09:42:12.571Z",
+  "device_id": "watch-sim-01",
+  "repeat_observation": false,
+  "replayed": false
+}

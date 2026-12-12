@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "event_id": "pick-camera-001-a34c84-00002",
+  "camera_id": "camera-001",
+  "apple_id": "apple-a34c84-0001",
+  "decision_id": "dec-0001-000001",
+  "event_type": "apple.picked",
+  "occurred_at": "2026-12-12T09:42:13.240Z",
+  "confirmation_confidence": 0.97
+}

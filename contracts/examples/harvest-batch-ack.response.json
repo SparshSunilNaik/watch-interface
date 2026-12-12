@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "batch-0001-000003",
+  "received_at": "2026-12-12T09:42:19.215Z",
+  "accepted": [
+    "watch-sim-01-r0000003"
+  ],
+  "duplicates": [],
+  "rejected": []
+}

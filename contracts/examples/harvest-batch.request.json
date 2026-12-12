@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "batch-0001-000003",
+  "device_id": "watch-sim-01",
+  "sent_at": "2026-12-12T09:42:19.200Z",
+  "record_count": 1,
+  "records": [
+    {
+      "record_id": "watch-sim-01-r0000003",
+      "harvest_event_id": "pick-camera-001-a34c84-00007",
+      "camera_id": "camera-001",
+      "apple_id": "apple-a34c84-0004",
+      "decision_id": "dec-0001-000004",
+      "decision": "SKIP",
+      "decision_reason_code": "DAMAGE_DETECTED",
+      "policy_deviation": true,
+      "policy_version": "demo-1.0",
+      "occurred_at": "2026-12-12T09:42:19.008Z",
+      "received_at": "2026-12-12T09:42:19.010Z",
+      "watch_clock_valid": true,
+      "confirmation_confidence": 0.97,
+      "session_id": "ses-20261212-0001-01",
+      "reporting_day": "2026-12-12",
+      "attributes": {
+        "ripeness_score": 0.93,
+        "detection_confidence": 0.97,
+        "damage_detected": true,
+        "variety": "Fuji"
+      }
+    }
+  ]
+}

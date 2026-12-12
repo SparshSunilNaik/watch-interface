@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://elma-labs.invalid/contracts/1.0/device-heartbeat.request.schema.json",
+  "title": "Watch heartbeat",
+  "description": "POST /api/v1/devices/heartbeat (watch -> control center), every 5 s and right after the upload queue drains. Informational; unknown fields are tolerated.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "device_id",
+    "sent_at",
+    "camera"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9A-Za-z.]{1,6}$",
+      "description": "Major version 1; any 1.x minor is accepted"
+    },
+    "device_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    },
+    "sent_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "(Z|z|[+-][0-9]{2}:[0-9]{2})$",
+      "description": "RFC 3339 timestamp with time zone; the watch emits UTC with milliseconds, e.g. 2026-12-12T09:42:13.243Z"
+    },
+    "hardware_model": {
+      "type": "string"
+    },
+    "firmware_version": {
+      "type": "string"
+    },
+    "watch_clock_valid": {
+      "type": "boolean"
+    },
+    "policy_version": {
+      "type": "string"
+    },
+    "storage_ok": {
+      "type": "boolean"
+    },
+    "camera": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "connected",
+            "disconnected",
+            "never_seen"
+          ]
+        },
+        "camera_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+        },
+        "last_seen_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|z|[+-][0-9]{2}:[0-9]{2})$",
+          "description": "RFC 3339 timestamp with time zone; the watch emits UTC with milliseconds, e.g. 2026-12-12T09:42:13.243Z"
+        }
+      }
+    },
+    "sync": {
+      "type": "object",
+      "properties": {
+        "pending": {
+          "type": "integer"
+        },
+        "rejected": {
+          "type": "integer"
+        },
+        "last_success_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|z|[+-][0-9]{2}:[0-9]{2})$",
+          "description": "RFC 3339 timestamp with time zone; the watch emits UTC with milliseconds, e.g. 2026-12-12T09:42:13.243Z"
+        }
+      }
+    },
+    "totals": {
+      "type": "object"
+    },
+    "session": {
+      "type": "object"
+    },
+    "battery": {
+      "type": "object",
+      "required": [
+        "available"
+      ],
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "percent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "simulated": {
+          "type": "boolean",
+          "description": "true for the desktop simulator; must be shown as simulated"
+        }
+      }
+    },
+    "current_decision": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

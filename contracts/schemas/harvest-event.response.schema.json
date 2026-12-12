@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://elma-labs.invalid/contracts/1.0/harvest-event.response.schema.json",
+  "title": "Harvest confirmation result",
+  "description": "201 = recorded and counted; 200 = duplicate or not counted (see status). Errors use error.response (409 inconsistent decision, 507 storage full, 503 storage fault).",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "harvest_event_id",
+    "apple_id",
+    "status",
+    "counted",
+    "message",
+    "totals",
+    "sync_pending"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "harvest_event_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    },
+    "apple_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    },
+    "status": {
+      "enum": [
+        "recorded",
+        "duplicate",
+        "not_counted"
+      ]
+    },
+    "counted": {
+      "type": "boolean"
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    },
+    "decision": {
+      "enum": [
+        "PICK",
+        "SKIP",
+        "UNKNOWN"
+      ]
+    },
+    "decision_known": {
+      "type": "boolean"
+    },
+    "policy_deviation": {
+      "type": "boolean"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "duplicate_of": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    },
+    "reason_code": {
+      "enum": [
+        "DUPLICATE_EVENT",
+        "DUPLICATE_APPLE",
+        "LOW_CONFIRMATION_CONFIDENCE"
+      ]
+    },
+    "message": {
+      "type": "string"
+    },
+    "totals": {
+      "type": "object",
+      "required": [
+        "reporting_day",
+        "today",
+        "today_policy_deviations",
+        "session",
+        "session_policy_deviations",
+        "lifetime"
+      ],
+      "properties": {
+        "reporting_day": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "today": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "today_policy_deviations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "session": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "session_policy_deviations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lifetime": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "sync_pending": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "recorded"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "record_id",
+          "decision",
+          "decision_known",
+          "policy_deviation",
+          "session_id"
+        ],
+        "properties": {
+          "counted": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "duplicate"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "duplicate_of",
+          "reason_code"
+        ],
+        "properties": {
+          "counted": {
+            "const": false
+          }
+        }
+      }
+    }
+  ]
+}
