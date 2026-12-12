@@ -7,6 +7,14 @@ them to a control center (with offline queueing).
 
 ![Watch PICK screen](docs/screenshots/live/02-pick-framed.png)
 
+> **Scope of this repository.** An independent software demonstration and
+> integration package prepared by Sparsh Naik for evaluation by Elma Labs. It is
+> not an official Elma Labs product or release and implies no endorsement. It
+> is **not production-ready**: the camera and control center are simulated or
+> mock components, the decision policy is placeholder demonstration logic, and
+> the ESP32-S3 firmware **compiles but has not been flashed or tested on the
+> physical watch** (see [Known limitations](docs/KNOWN_LIMITATIONS.md)).
+
 ## Status
 
 | Component | Implemented | Tested | Runs where | Hardware validated |

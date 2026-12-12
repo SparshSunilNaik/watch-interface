@@ -78,20 +78,17 @@ in [TESTING.md](TESTING.md).
 
 ## 7. Repository and publishing
 
-All work is committed on the local `main` branch with conventional commit
-messages. **Nothing has been pushed**: the configured remote
-(`origin` → `github.com/SparshSunilNaik/watch-interface`) is public, and
-publishing Elma Labs work there needs explicit confirmation. Before pushing:
+Source: https://github.com/SparshSunilNaik/watch-interface (branch `main`,
+conventional commit messages). Published by the developer after a history
+audit for credentials, tokens and sensitive files. Never commit:
 
-1. Decide on repository visibility (private recommended) — the owner changes
-   it on GitHub; no script does.
-2. `git status` must be clean; check that no `secrets.h`, `.demo/` or `.tools/`
-   content is tracked: `git ls-files | Select-String "secrets|\.demo|\.tools"`
-   should only list `firmware/include/secrets.example.h`.
-3. `git push -u origin main`.
+* `firmware/include/secrets.h` (Wi-Fi and tokens; only `secrets.example.h` is
+  tracked), `.demo/` (demo databases, generated tokens, logs);
+* toolchains and caches (`.tools/`, `.venv/`, `node_modules/`, PlatformIO's
+  package directory), build output, videos.
 
-Large or generated content is not committed: toolchains (`.tools/`), Python
-venv, `node_modules`, build directories, demo databases and logs.
+Check before every push: `git ls-files | Select-String "secrets|\.demo|\.tools"`
+should only list `firmware/include/secrets.example.h`.
 
 ## 8. Open questions for Elma Labs
 
