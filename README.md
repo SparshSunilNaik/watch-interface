@@ -13,7 +13,7 @@ them to a control center (with offline queueing).
 |---|---|---|---|---|
 | Shared watch application (C++17, LVGL 9.4) | yes | unit + E2E | simulator | **no** |
 | Windows watch simulator (SDL2) | yes | E2E, screenshots | Windows | n/a |
-| ESP32-S3 firmware (PlatformIO, Arduino-ESP32 4.x) | yes | compile only — see [PROGRESS](docs/PROGRESS.md#m6--esp32-firmware) | not run | **no** |
+| ESP32-S3 firmware (PlatformIO, Arduino-ESP32 4.x) | yes | **compiles** for all 3 board variants — see [PROGRESS](docs/PROGRESS.md#m6--esp32-firmware) | not run | **no** |
 | Camera simulator (Python) | yes | integration + E2E | Windows | n/a (simulated camera) |
 | Mock control center (FastAPI + SQLite) | yes | integration + E2E | Windows | n/a |
 | Dashboard (React + TypeScript) | yes | browser test | browser | n/a |
@@ -34,6 +34,7 @@ powershell -ExecutionPolicy Bypass -File scripts\start-demo.ps1 -Fresh -Scenario
 
 Stop: `powershell -ExecutionPolicy Bypass -File scripts\stop-demo.ps1`.
 Tests: `powershell -ExecutionPolicy Bypass -File scripts\test-all.ps1`.
+Firmware: `powershell -ExecutionPolicy Bypass -File scripts\build-firmware.ps1 -All` (after `bootstrap.ps1 -WithFirmware`).
 
 ## Layout
 

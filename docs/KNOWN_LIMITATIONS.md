@@ -64,7 +64,8 @@ availability, request log trimmed to 2000 rows.
 1. The Windows tooling assumes PowerShell 5.1+, Python 3.11 (`py` launcher)
    and Node.js ≥ 20.19 for the dashboard.
 2. PlatformIO's first install downloads ~1.5 GB; on a slow connection this
-   takes hours.
+   takes hours. On Windows its package directory must be a short path
+   (see [PORTING.md](PORTING.md#2-install-the-toolchain)).
 3. The firmware build uses the Arduino-ESP32 framework (4.x) on top of
    ESP-IDF; a pure ESP-IDF build is possible (the adapters use IDF APIs) but
    not set up.

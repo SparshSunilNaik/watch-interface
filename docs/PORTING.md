@@ -7,7 +7,7 @@ been done and what has not:
 |---|---|
 | Shared code runs in the Windows simulator, tested | done |
 | ESP32 adapters written against ESP-IDF/Arduino APIs | done |
-| `pio run` compile for ESP32-S3 | see `docs/PROGRESS.md` (M6) for the exact result |
+| `pio run` compile for ESP32-S3 | done: all 3 environments compile and link (`docs/PROGRESS.md`, M6) |
 | Flashed and run on hardware | **not done** (no hardware available) |
 
 Follow these steps in order; each one isolates one risk.
@@ -21,12 +21,20 @@ the board for the records.
 ### 2. Install the toolchain
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\bootstrap.ps1 -WithFirmware
-$env:PLATFORMIO_CORE_DIR = "$PWD\.tools\platformio"
-.tools\pio-venv\Scripts\pio.exe pkg install -d firmware
 ```
-The first install downloads about 1.5 GB (toolchains and the Arduino-ESP32
-framework). The project pins `platformio/espressif32@9.0.0`,
-`lvgl/lvgl@9.4.0` and `bblanchon/ArduinoJson@7.4.3`.
+This installs PlatformIO 6.2.0 into `.tools\pio-venv`. The first build
+downloads about 1.5 GB (Xtensa toolchain, Arduino-ESP32 4.x framework and its
+precompiled ESP-IDF libraries). The project pins
+`platformio/espressif32@9.0.0`, `lvgl/lvgl@9.4.0` and
+`bblanchon/ArduinoJson@7.4.3`.
+
+**Windows path limit:** the framework's precompiled libraries contain header
+files ~225 characters deep, so PlatformIO's package directory
+(`PLATFORMIO_CORE_DIR`) must be at most ~30 characters long unless Windows
+long paths are enabled. `scripts\build-firmware.ps1` uses
+`<parent of the repository>\.pio` when the repository path is long (for this
+checkout: `D:\Watch\.pio`), or whatever `-CoreDir` / `PLATFORMIO_CORE_DIR`
+says, e.g. `C:\pio`.
 
 ### 3. Configure secrets
 Copy `firmware/include/secrets.example.h` to `firmware/include/secrets.h`
@@ -35,16 +43,20 @@ bring-up leave Wi-Fi empty: the watch then runs stand-alone.
 
 ### 4. Build
 ```powershell
-.tools\pio-venv\Scripts\pio.exe run -d firmware -e waveshare_s3_lcd169_v2
+powershell -ExecutionPolicy Bypass -File scripts\build-firmware.ps1 -Environment waveshare_s3_lcd169_v2
+powershell -ExecutionPolicy Bypass -File scripts\build-firmware.ps1 -All
 ```
-Expect a warning if `secrets.h` is missing (by design).
+Expect a `#warning` if `secrets.h` is missing (by design). Build-system
+details live in `firmware/scripts/shared_paths.py` (absolute include paths for
+`shared/` and `lv_conf.h`, framework library include paths, and skipping
+LVGL's ARM-only assembly files).
 
 ### 5. Flash and open the serial console
 Connect USB-C. If the port does not appear, hold BOOT, tap RST, release BOOT
 (download mode).
 ```powershell
-.tools\pio-venv\Scripts\pio.exe run -d firmware -e waveshare_s3_lcd169_v2 -t upload
-.tools\pio-venv\Scripts\pio.exe device monitor -d firmware
+powershell -ExecutionPolicy Bypass -File scripts\build-firmware.ps1 -Environment waveshare_s3_lcd169_v2 -Target upload
+powershell -ExecutionPolicy Bypass -File scripts\build-firmware.ps1 -Environment waveshare_s3_lcd169_v2 -Target monitor
 ```
 Expected log lines: `[elma] firmware 1.0.0 on waveshare-…`,
 `[elma] device=elma-watch-xxxxxx storage=ok …`.

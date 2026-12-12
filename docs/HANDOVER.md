@@ -9,7 +9,7 @@ a green test suite and a plan for the first hardware session.
 |---|---|
 | Shared watch application (`shared/`, C++17 + LVGL 9.4) | implemented, unit tested |
 | Windows watch simulator (`simulator/watch/`) | implemented, runs the shared code unchanged, tested end to end |
-| ESP32-S3 firmware (`firmware/`) | implemented against vendor documentation; compile status in [PROGRESS.md](PROGRESS.md) (M6); **never run on hardware** |
+| ESP32-S3 firmware (`firmware/`) | implemented against vendor documentation; **compiles and links for all 3 board variants** ([PROGRESS.md](PROGRESS.md#m6--esp32-firmware)); **never run on hardware** |
 | Camera simulator (`simulator/camera/`, Python) | implemented, tested |
 | Mock control center + dashboard (`control-center/`) | implemented, tested (reference receiver, not production) |
 | Contracts (`contracts/`) | JSON Schema 2020-12 + examples, conformance tested against the live processes |
