@@ -1,0 +1,36 @@
+# Project-local toolchains, environments and caches
+.tools/
+.venv/
+node_modules/
+scripts/fontgen/node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Build outputs
+build/
+firmware/.pio/
+control-center/frontend/dist/
+*.exe
+*.dll
+*.o
+*.obj
+
+# Runtime data, logs and local secrets (never commit)
+.demo/
+*.db
+*.db-journal
+*.sqlite
+*.log
+.env
+.env.*
+secrets.env
+firmware/include/secrets.h
+screenshots/.framed-tmp.png
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

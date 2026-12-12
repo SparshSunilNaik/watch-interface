@@ -1,0 +1,18 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "windows-mingw",
+      "displayName": "Windows simulator (project-local WinLibs GCC + Ninja)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/sim",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_C_COMPILER": "${sourceDir}/.tools/mingw64/bin/gcc.exe",
+        "CMAKE_CXX_COMPILER": "${sourceDir}/.tools/mingw64/bin/g++.exe"
+      }
+    }
+  ],
+  "buildPresets": [{ "name": "windows-mingw", "configurePreset": "windows-mingw" }],
+  "testPresets": [{ "name": "windows-mingw", "configurePreset": "windows-mingw", "output": { "outputOnFailure": true } }]
+}

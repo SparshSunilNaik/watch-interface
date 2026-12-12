@@ -1,0 +1,11 @@
+# Pinned development/runtime dependencies for the desktop simulation environment.
+# The ESP32 firmware does NOT use any of these.
+cmake==3.31.6
+ninja==1.13.2
+fastapi==0.168.0
+uvicorn==0.56.0
+pydantic==2.14.4
+httpx==0.29.0
+pytest==9.2.0
+pytest-timeout==2.4.0
+playwright==1.66.0
