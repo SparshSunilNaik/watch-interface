@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elma-control-center-mock"
+version = "1.0.0"
+description = "Mock Elma Labs control center (reference receiver + demo dashboard). Not the production control center."
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.110", "uvicorn>=0.29", "pydantic>=2.6"]
+
+[project.scripts]
+elma-control-center = "elma_control_center.main:main"
+
+[tool.setuptools.packages.find]
+include = ["elma_control_center*"]
