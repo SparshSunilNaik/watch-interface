@@ -155,6 +155,13 @@ bool HttplibServer::start(const std::string& host, int port) {
     r.content_type = req.get_header_value("Content-Type");
     for (const auto& d : im->debug)
       if (d.method == r.method && d.path == r.path) {
+        // Simulator debug controls are never exposed beyond this machine,
+        // even when the API listens on the LAN.
+        if (req.remote_addr != "127.0.0.1" && req.remote_addr != "::1") {
+          reply(res, HttpResponse{403, "{\"schema_version\":\"1.0\",\"error\":{\"code\":\"FORBIDDEN\","
+                                       "\"message\":\"Debug endpoints are only available from this computer\"}}"});
+          return;
+        }
         reply(res, d.handler(r));
         return;
       }
