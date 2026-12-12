@@ -126,12 +126,24 @@ Latest full test run: see [TESTING.md](TESTING.md#latest-results).
 
 ## M10 — Optional demonstration video
 
-**Not produced.** The brief makes the video optional. The Brag skill it
-refers to was not installed in this environment, and producing the video
-would mean cloning and running third-party tooling
-(github.com/latent-spaces/brag) and recording the desktop; that was left for
-the developer to approve. All material for it exists: the running demo
-(`start-demo.ps1 -Scenario demo`), the live screenshots in
-`docs/screenshots/live/`, and the walkthrough in [DEMO.md](DEMO.md#4-a-five-minute-walkthrough).
-Any video must label the watch, camera and control center as simulated and
-must not suggest that the ESP32 hardware was tested.
+**Produced** after the developer approved it: a 110-second, 1920×1080 H.264
+product walkthrough, delivered outside the repository (videos are never
+committed). Method: the upstream Brag project (github.com/latent-spaces/brag,
+MIT) was reviewed and its instruction-only `brag-slim` skill used. The full
+Brag pipeline needs extra rendering tooling, so the equivalent local workflow
+in [tools/video](../tools/video/README.md) was used:
+
+* scripted, deterministic recording of the running demo (Playwright and HTTP);
+* an HTML composition rendered frame by frame;
+* FFmpeg encoding;
+* a score synthesised with NumPy.
+
+Every UI frame comes from the running software:
+
+* the watch simulator's actual LVGL frames;
+* the simulated camera's console;
+* the mock control center's dashboard;
+* a genuine outage and resynchronisation.
+
+The video labels each component as a simulator or mock. It states that
+physical hardware validation is pending and shows no hardware footage.

@@ -34,3 +34,8 @@ screenshots/.framed-tmp.png
 .idea/
 Thumbs.db
 .DS_Store
+
+# Video production working data (captures, generated data, renders)
+tools/video/.work/
+tools/video/compose/data.js
+*.mp4

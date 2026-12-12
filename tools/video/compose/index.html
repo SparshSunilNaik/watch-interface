@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Elma Harvesting Watch — product video</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="glow"></div>
+  <div id="grid"></div>
+
+  <!-- persistent provenance chip -->
+  <div id="chip" class="chip"><i></i><span id="chip-text"></span></div>
+
+  <!-- ===== S1 intro ===== -->
+  <section id="s1" class="scene">
+    <div class="intro-copy">
+      <div class="brand" id="s1-brand">ELMA</div>
+      <div class="product" id="s1-product">Harvesting Watch</div>
+      <div class="rule" id="s1-rule"></div>
+      <div class="tagline" id="s1-tag">Intelligent harvesting. Real-time decisions.<br>Connected operations.</div>
+    </div>
+    <div class="watch-slot" id="s1-watch"></div>
+  </section>
+
+  <!-- ===== S2 architecture ===== -->
+  <section id="s2" class="scene">
+    <div class="eyebrow" id="s2-eyebrow">THE SYSTEM</div>
+    <div class="h1" id="s2-title">The watch makes the picking decision.</div>
+    <svg id="arch" viewBox="0 0 1920 1080" width="1920" height="1080">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#97A39D"/>
+        </marker>
+        <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#3EE07A"/>
+        </marker>
+      </defs>
+      <!-- paths -->
+      <path id="p-observe" d="M 520 470 L 820 470" class="flow" marker-end="url(#ah)"/>
+      <path id="p-decide" d="M 820 590 C 720 680, 620 680, 520 590" class="flow green" marker-end="url(#ahg)"/>
+      <path id="p-confirm" d="M 520 530 L 820 530" class="flow" marker-end="url(#ah)"/>
+      <path id="p-sync" d="M 1100 500 L 1400 500" class="flow" marker-end="url(#ah)"/>
+      <circle id="d-observe" r="7" class="dot"/>
+      <circle id="d-decide" r="9" class="dot green"/>
+      <circle id="d-confirm" r="7" class="dot"/>
+      <circle id="d-sync1" r="7" class="dot"/>
+      <circle id="d-sync2" r="7" class="dot"/>
+    </svg>
+    <div class="node" id="n-cam" style="left:240px;top:390px">
+      <div class="node-icon"><svg viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="24" rx="6"/><circle cx="24" cy="26" r="7"/><path d="M17 14 l3-5 h8 l3 5"/></svg></div>
+      <div class="node-title">Head-mounted camera</div>
+      <div class="node-sub">Observes apples · confirms picks</div>
+      <div class="node-tag">simulated in this demo</div>
+    </div>
+    <div class="node hero" id="n-watch" style="left:820px;top:390px">
+      <div class="node-icon"><svg viewBox="0 0 48 48"><rect x="12" y="8" width="24" height="32" rx="6"/><path d="M18 8 v-5 h12 v5 M18 40 v5 h12 v-5"/><path d="M18 24 l4 4 l8 -8" class="ck"/></svg></div>
+      <div class="node-title">Harvesting watch</div>
+      <div class="node-sub">Decides PICK / SKIP · counts confirmed picks</div>
+      <div class="node-tag">native C++ · LVGL</div>
+    </div>
+    <div class="node" id="n-cc" style="left:1400px;top:390px">
+      <div class="node-icon"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="24" rx="4"/><path d="M18 40 h12 M24 33 v7"/><path d="M12 26 l7-7 l6 5 l9-9"/></svg></div>
+      <div class="node-title">Control center</div>
+      <div class="node-sub">Receives harvest records</div>
+      <div class="node-tag">mock in this demo</div>
+    </div>
+    <div class="flow-label" id="l-observe" style="left:530px;top:425px"><b>01</b> Observe</div>
+    <div class="flow-label green" id="l-decide" style="left:560px;top:668px"><b>02</b> Decide · PICK / SKIP</div>
+    <div class="flow-label" id="l-confirm" style="left:530px;top:545px"><b>03</b> Confirm</div>
+    <div class="flow-label" id="l-sync" style="left:1150px;top:455px"><b>04</b> Synchronize</div>
+    <div class="foot-note" id="s2-note">HTTP / JSON · versioned contracts · the decision returns in the same request</div>
+  </section>
+
+  <!-- ===== S3 the watch ===== -->
+  <section id="s3" class="scene">
+    <div class="side-copy" id="s3-copy">
+      <div class="eyebrow">THE WATCH</div>
+      <div class="h2">Everything a picker needs.<br>Nothing they don’t.</div>
+      <div class="body">Native LVGL interface for a 240 × 280 display.<br>High-contrast states with icons and text — never colour alone.</div>
+    </div>
+    <div class="watch-slot" id="s3-watch"></div>
+    <div class="callout" id="c-count"><span class="cl-line"></span><b>Picked today</b><em>confirmed harvests only</em></div>
+    <div class="callout" id="c-cam"><span class="cl-line"></span><b>Camera link</b><em>live connection status</em></div>
+    <div class="callout" id="c-dec"><span class="cl-line"></span><b>Decision panel</b><em>PICK · SKIP · ready</em></div>
+    <div class="callout" id="c-hub"><span class="cl-line"></span><b>Control center &amp; sync</b><em>connection and upload queue</em></div>
+  </section>
+
+  <!-- ===== S4 decisions ===== -->
+  <section id="s4" class="scene">
+    <div class="watch-slot" id="s4-watch"></div>
+    <div class="s4-right">
+      <div class="h2 stack"><span id="s4-l1">The camera observes.</span><span id="s4-l2" class="green">The watch decides.</span></div>
+      <div class="card code" id="s4-req">
+        <div class="card-head"><span class="pill">camera → watch</span><span class="mono">POST /api/v1/camera/detections</span></div>
+        <pre id="s4-req-body"></pre>
+      </div>
+      <div class="card code" id="s4-res">
+        <div class="card-head"><span class="pill green" id="s4-res-pill">watch → camera · 200</span><span class="mono">decision received by the camera</span></div>
+        <pre id="s4-res-body"></pre>
+      </div>
+      <div class="policy" id="s4-policy">Decision policy <b>demo-1.0</b> — configurable demonstration thresholds, not agronomic advice.</div>
+    </div>
+  </section>
+
+  <!-- ===== S5 confirmed harvesting ===== -->
+  <section id="s5" class="scene">
+    <div class="watch-slot" id="s5-watch"></div>
+    <div class="s5-copy">
+      <div class="h2 stack"><span id="s5-l1">Count what is harvested.</span><span id="s5-l2" class="muted">Not merely what is detected.</span></div>
+      <div class="steps">
+        <div class="step" id="s5-st1"><i>1</i><div><b>PICK shown</b><em>count stays at <span class="num">1</span></em></div></div>
+        <div class="step" id="s5-st2"><i>2</i><div><b>Camera confirms the pick</b><em>apple.picked · HTTP 201 recorded</em></div></div>
+        <div class="step" id="s5-st3"><i>3</i><div><b>Count increases</b><em>picked today <span class="num">2</span></em></div></div>
+      </div>
+    </div>
+    <div class="s5-dash" id="s5-dash">
+      <div class="dash-label">Mock control center · live dashboard</div>
+      <div class="crop" id="s5-device"><img></div>
+      <div class="crop" id="s5-events"><img></div>
+      <div class="match" id="s5-match"><span class="ok-dot"></span><span>Watch <b>2</b> · Control center <b>2</b> · counts match</span></div>
+    </div>
+  </section>
+
+  <!-- ===== S6 offline ===== -->
+  <section id="s6" class="scene">
+    <div class="watch-slot" id="s6-watch"></div>
+    <div class="s6-right">
+      <div class="h2 stack">
+        <span id="s6-l1">Harvesting continues.</span>
+        <span id="s6-l2">Data stays protected locally.</span>
+        <span id="s6-l3" class="green">Synchronization resumes automatically.</span>
+      </div>
+      <div class="state-row">
+        <div class="stat" id="s6-w"><div class="stat-n" id="s6-wn">2</div><div class="stat-l">Watch · picked today</div></div>
+        <div class="stat" id="s6-q"><div class="stat-n warn" id="s6-qn">0</div><div class="stat-l">Queued on the watch</div></div>
+        <div class="stat" id="s6-c"><div class="stat-n" id="s6-cn">2</div><div class="stat-l">Acknowledged by control center</div></div>
+      </div>
+      <div class="dash-label s6-label">Mock control-center dashboard · live</div>
+      <div class="s6-row">
+        <div class="crop" id="s6-kpi"><img></div>
+        <div class="s6-col">
+          <div class="outage" id="s6-badge"><span class="warn-dot"></span><span id="s6-badge-text">Outage · mock answers HTTP 503</span></div>
+        </div>
+      </div>
+      <div class="rec mono" id="s6-rec"></div>
+    </div>
+  </section>
+
+  <!-- ===== S7 engineering ===== -->
+  <section id="s7" class="scene">
+    <div class="eyebrow" id="s7-eyebrow">EMBEDDED ENGINEERING</div>
+    <div class="h2" id="s7-title">One application. Desktop and embedded.</div>
+    <div class="stack-grid">
+      <div class="tile" id="t1"><b>ESP32-S3</b><em>Waveshare 1.69″ LCD target</em></div>
+      <div class="tile" id="t2"><b>C++17</b><em>shared core, policy, storage, sync</em></div>
+      <div class="tile" id="t3"><b>LVGL 9.4</b><em>one UI for simulator and firmware</em></div>
+      <div class="tile" id="t4"><b>HTTP / JSON</b><em>versioned contracts · JSON Schema</em></div>
+      <div class="tile" id="t5"><b>Persistent events</b><em>CRC-checked log · survives restarts</em></div>
+      <div class="tile" id="t6"><b>Offline sync</b><em>batches · acknowledgements · backoff</em></div>
+    </div>
+    <div class="results">
+      <div class="result" id="r1"><div class="rn"><span id="r1n">118</span></div><div class="rl">automated tests passed<br><em>51 C++ · 62 integration · 5 end-to-end</em></div></div>
+      <div class="result" id="r2"><div class="rn"><span id="r2n">964</span></div><div class="rl">C++ test assertions<br><em>0 failed</em></div></div>
+      <div class="result" id="r3"><div class="rn"><span id="r3n">3</span></div><div class="rl">ESP32-S3 firmware variants<br><em>compiled and linked</em></div></div>
+    </div>
+    <div class="pending" id="s7-pending"><span class="warn-dot"></span><b>Physical hardware validation pending.</b> The firmware compiles; it has not yet been flashed or tested on the board.</div>
+  </section>
+
+  <!-- ===== S8 handover ===== -->
+  <section id="s8" class="scene">
+    <div class="eyebrow" id="s8-eyebrow">HANDOVER</div>
+    <div class="h2" id="s8-title">Ready for integration.</div>
+    <div class="deliv">
+      <div class="d" id="d1"><i></i>Native watch application</div>
+      <div class="d" id="d2"><i></i>Camera integration endpoints</div>
+      <div class="d" id="d3"><i></i>Control-center integration contracts</div>
+      <div class="d" id="d4"><i></i>Network simulation environment</div>
+      <div class="d" id="d5"><i></i>ESP32 firmware source</div>
+      <div class="d" id="d6"><i></i>Hardware porting documentation</div>
+    </div>
+    <div class="repo" id="s8-repo">Source and documentation · <span class="mono">github.com/SparshSunilNaik/watch-interface</span></div>
+    <div class="outro" id="outro">
+      <div class="brand">ELMA</div>
+      <div class="product">Harvesting Watch</div>
+      <div class="rule"></div>
+      <div class="tagline">Software demonstration and integration package.</div>
+      <div class="by">Prepared by Sparsh Naik</div>
+    </div>
+  </section>
+
+  <!-- wearable frame template -->
+  <template id="watch-tpl">
+    <div class="wearable">
+      <div class="strap top"></div>
+      <div class="strap bottom"></div>
+      <div class="case">
+        <div class="btn b1"></div><div class="btn b2"></div>
+        <div class="screen"><img class="frame"><div class="glare"></div></div>
+      </div>
+    </div>
+  </template>
+</div>
+<script src="data.js"></script>
+<script src="video.js"></script>
+</body>
+</html>
